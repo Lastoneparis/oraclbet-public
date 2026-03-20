@@ -1,0 +1,116 @@
+{
+  "$schema": "https://eip712.ledger.com/schema/v1",
+  "context": {
+    "url": "https://oraclbet.com",
+    "title": "OraclBet Exchange",
+    "chainId": 137,
+    "deployer": "OraclBet"
+  },
+  "metadata": {
+    "owner": "OraclBet",
+    "info": {
+      "legalName": "OraclBet",
+      "url": "https://oraclbet.com",
+      "deployedAt": "2026-03-01"
+    }
+  },
+  "contracts": [
+    {
+      "address": "0xa19d071a2e200909A09B5533f3AD195C8C804447",
+      "chainId": 137,
+      "name": "OraclBetExchange"
+    }
+  ],
+  "eip712": {
+    "schemas": [
+      {
+        "primaryType": "Order",
+        "domain": {
+          "name": "OraclBetExchange",
+          "version": "1",
+          "chainId": 137,
+          "verifyingContract": "0xa19d071a2e200909A09B5533f3AD195C8C804447"
+        },
+        "types": {
+          "EIP712Domain": [
+            { "name": "name", "type": "string" },
+            { "name": "version", "type": "string" },
+            { "name": "chainId", "type": "uint256" },
+            { "name": "verifyingContract", "type": "address" }
+          ],
+          "Order": [
+            { "name": "maker", "type": "address" },
+            { "name": "taker", "type": "address" },
+            { "name": "tokenId", "type": "uint256" },
+            { "name": "makerAmount", "type": "uint256" },
+            { "name": "takerAmount", "type": "uint256" },
+            { "name": "nonce", "type": "uint256" },
+            { "name": "expiration", "type": "uint256" },
+            { "name": "side", "type": "uint8" }
+          ]
+        },
+        "displays": {
+          "Order": {
+            "fields": [
+              {
+                "path": "maker",
+                "label": "Your wallet",
+                "format": "addressName"
+              },
+              {
+                "path": "taker",
+                "label": "Counterparty",
+                "format": "addressName"
+              },
+              {
+                "path": "tokenId",
+                "label": "Market ID",
+                "format": "raw"
+              },
+              {
+                "path": "makerAmount",
+                "label": "Amount (USDC)",
+                "format": "token",
+                "params": {
+                  "tokenPath": "$.verifyingContract",
+                  "nativeCurrencyAddress": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+                  "tokenLabel": "USDC",
+                  "decimals": 6
+                }
+              },
+              {
+                "path": "takerAmount",
+                "label": "Shares to receive",
+                "format": "token",
+                "params": {
+                  "decimals": 6,
+                  "tokenLabel": "shares"
+                }
+              },
+              {
+                "path": "nonce",
+                "label": "Order nonce",
+                "format": "raw"
+              },
+              {
+                "path": "expiration",
+                "label": "Expires",
+                "format": "datetime"
+              },
+              {
+                "path": "side",
+                "label": "Side",
+                "format": "enum",
+                "params": {
+                  "0": "BUY",
+                  "1": "SELL"
+                }
+              }
+            ],
+            "excluded": []
+          }
+        }
+      }
+    ]
+  }
+}

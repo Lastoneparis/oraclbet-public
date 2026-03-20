@@ -1,0 +1,51 @@
+# Dependencies
+node_modules/
+.pnp.*
+
+# Build output
+dist/
+build/
+.next/
+
+# Database
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+data/
+
+# Environment & secrets
+.env
+.env.local
+.env.production
+backend/.env
+contracts/.env
+frontend/.env
+!*.env.example
+
+# Keys & credentials
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Logs
+*.log
+logs/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Claude worktrees
+.claude/worktrees/
+
+# Temp
+*.tmp
+tmp/
